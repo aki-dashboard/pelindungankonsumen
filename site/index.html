@@ -33,7 +33,7 @@ li{margin-bottom:.8rem;overflow-wrap:anywhere}
 <h2>Kata yang sering muncul (klik untuk mencari)</h2><div class="g" id="kata"></div>
 <h2>Berita terbaru</h2><ul id="list"></ul><button id="more">Tampilkan lebih banyak</button>
 </main>
-<script>
+<script type="module">
 const $=id=>document.getElementById(id);let data=[],shown=[],limit=25;
 function parse(s){const R=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const x=s[i];
 if(q){if(x=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
