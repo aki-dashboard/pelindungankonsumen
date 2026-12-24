@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantau Pelindungan Konsumen</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mute:#5b6780;--line:#d5ddea;--acc:#1446a0;--hi:#ffc43d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1729;--card:#18233b;--ink:#eef2fa;--mute:#a5b1c9;--line:#2d3b59;--acc:#8fb4ff;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:1.5rem 1rem}
+h1{font-size:2rem;margin:0;border-bottom:6px solid var(--hi)}
+h2{font-size:1rem}p,small{color:var(--mute)}a{color:var(--acc)}
+.f,.g{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+input,select,button{font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:12rem}
+section{flex:1 1 18rem;background:var(--card);border:1px solid var(--line);padding:0 1rem 1rem;min-width:0}
+.b{display:grid;grid-template-columns:9rem 1fr 3rem;gap:.5rem;align-items:center;font-size:.85rem}
+.b i{height:.7rem;background:var(--acc)}
+li{margin-bottom:.8rem;overflow-wrap:anywhere}
+.g button{font-size:.85rem}
+</style></head><body><main>
+<h1>Pantau Pelindungan Konsumen</h1>
+<p>Pemberitaan media Indonesia dari Google News, diperbarui berkala. <span id="upd"></span></p>
+<div class="f">
+<input id="q" type="search" placeholder="Cari judul atau media" aria-label="Cari">
+<select id="t" aria-label="Topik"><option value="">Semua topik</option></select>
+<select id="p" aria-label="Periode"><option value="">Semua waktu</option><option value="7">7 hari</option><option value="30">30 hari</option><option value="90">90 hari</option></select>
+<button id="dl">Unduh CSV</button>
+</div>
+<h2 id="n">Memuat data…</h2>
+<div class="g"><section><h2>Per topik</h2><div id="topik"></div></section>
+<section><h2>Per bulan</h2><div id="bulan"></div></section>
+<section><h2>10 media teratas</h2><div id="media"></div></section></div>
+<h2>Kata yang sering muncul (klik untuk mencari)</h2><div class="g" id="kata"></div>
+<h2>Berita terbaru</h2><ul id="list"></ul><button id="more">Tampilkan lebih banyak</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);let data=[],shown=[],limit=25;
+function parse(s){const R=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const x=s[i];
+if(q){if(x=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
+else if(x=='"')q=true;else if(x==','){r.push(c);c=""}else if(x=='\n'){r.push(c);R.push(r);r=[];c=""}else if(x!='\r')c+=x}
+if(c||r.length){r.push(c);R.push(r)}const h=R.shift()||[];return R.map(v=>Object.fromEntries(h.map((k,i)=>[k.replace('\ufeff',''),v[i]||""])))}
+function el(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e}
+function bars(id,entries){const box=$(id);box.replaceChildren();const max=Math.max(1,...entries.map(e=>e[1]));
+for(const[k,v]of entries){const d=el("div");d.className="b";const i=el("i");i.style.width=v/max*100+"%";d.append(el("span",k),i,el("span",v));box.append(d)}}
+function count(keys){const m={};keys.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m)}
+const top=(a,n)=>a.sort((x,y)=>y[1]-x[1]).slice(0,n);
+const stop=new Set("yang dan di ke dari untuk dengan ini itu pada akan tak tidak jadi ada bisa soal usai atau juga karena oleh dalam saat lebih hingga agar para bagi".split(" "));
+function render(){const q=$("q").value.toLowerCase(),t=$("t").value,days=+$("p").value;
+const min=days?new Date(Date.now()-days*864e5).toISOString().slice(0,10):"";
+shown=data.filter(r=>(!t||r.topik.split("; ").includes(t))&&r.tanggal>=min&&(r.judul+" "+r.sumber).toLowerCase().includes(q));
+$("n").textContent=shown.length+" berita";
+bars("topik",top(count(shown.flatMap(r=>r.topik.split("; "))),9));
+bars("bulan",count(shown.map(r=>r.tanggal.slice(0,7))).sort());
+bars("media",top(count(shown.map(r=>r.sumber)),10));
+const words=shown.flatMap(r=>(r.judul.toLowerCase().match(/[a-z-]{4,}/g)||[]).filter(w=>!stop.has(w)));
+$("kata").replaceChildren(...top(count(words),20).map(([w,v])=>{const b=el("button",w+" ("+v+")");b.onclick=()=>{$("q").value=w;limit=25;render()};return b}));
+$("list").replaceChildren(...shown.slice(0,limit).map(r=>{const li=el("li"),a=el("a",r.judul);if(/^https?:/.test(r.link))a.href=r.link;a.target="_blank";a.rel="noopener";
+li.append(a,el("br"),el("small",[r.tanggal,r.sumber,r.topik,r.verifikasi].join(" | ")));return li}));
+$("more").hidden=shown.length<=limit}
+["q","t","p"].forEach(i=>$(i).oninput=()=>{limit=25;render()});
+$("more").onclick=()=>{limit+=25;render()};
+$("dl").onclick=()=>{const k=["tanggal","judul","sumber","topik","link","verifikasi"];
+const cell=v=>'"'+(/^[=+\-@]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"';
+const csv="\ufeff"+[k.join(","),...shown.map(r=>k.map(x=>cell(r[x])).join(","))].join("\n");
+const a=el("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="berita-konsumen.csv";a.click()};
+fetch("news.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;const m=r.headers.get("last-modified");if(m)$("upd").textContent="Terbit: "+new Date(m).toLocaleString("id-ID");return r.text()})
+.then(s=>{data=parse(s).filter(r=>r.verifikasi!="Tidak relevan").sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+new Set(data.flatMap(r=>r.topik.split("; "))).forEach(t=>$("t").append(el("option",t)));render()})
+.catch(()=>$("n").textContent="Data belum ada. Jalankan workflow di tab Actions.");
+</script></body></html>
