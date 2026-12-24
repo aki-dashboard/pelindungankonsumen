@@ -49,7 +49,7 @@ function render(){const q=$("q").value.toLowerCase(),t=$("t").value,days=+$("p")
 const min=days?new Date(Date.now()-days*864e5).toISOString().slice(0,10):"";
 shown=data.filter(r=>(!t||r.topik.split("; ").includes(t))&&r.tanggal>=min&&(r.judul+" "+r.sumber).toLowerCase().includes(q));
 $("n").textContent=shown.length+" berita";
-bars("topik",top(count(shown.flatMap(r=>r.topik.split("; "))),9));
+bars("topik",top(count(shown.flatMap(r=>r.topik.split("; "))),20));
 bars("bulan",count(shown.map(r=>r.tanggal.slice(0,7))).sort());
 bars("media",top(count(shown.map(r=>r.sumber)),10));
 const words=shown.flatMap(r=>(r.judul.toLowerCase().match(/[a-z-]{4,}/g)||[]).filter(w=>!stop.has(w)));
