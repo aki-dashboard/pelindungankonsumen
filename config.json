@@ -1,10 +1,15 @@
 {
-  "start": "2026-01-01",
+  "start": "2025-01-01",
   "topics": {
-    "E-commerce": "(\"belanja online\" OR e-commerce OR marketplace) AND (konsumen OR pembeli) AND (penipuan OR dirugikan OR refund OR keluhan)",
-    "Jasa keuangan": "(pinjol OR paylater OR asuransi OR \"investasi bodong\") AND (nasabah OR konsumen) AND (dirugikan OR penipuan OR pengaduan)",
-    "Pangan, obat, kosmetik": "(BPOM) AND (\"ditarik dari peredaran\" OR berbahaya OR ilegal OR keracunan)",
-    "Jasa dan layanan": "(maskapai OR perumahan OR listrik OR \"operator seluler\") AND (konsumen OR pelanggan) AND (keluhan OR dirugikan OR ganti rugi)",
-    "Kebijakan": "\"perlindungan konsumen\" OR \"pelindungan konsumen\" OR BPKN OR YLKI OR BPSK"
+    "E-commerce": "(\"belanja online\" OR e-commerce OR marketplace OR \"toko online\") AND (penipuan OR refund OR keluhan OR \"barang palsu\")",
+    "Jasa keuangan": "(pinjol OR paylater OR asuransi OR \"investasi bodong\" OR leasing) AND (nasabah OR konsumen) AND (dirugikan OR penipuan OR pengaduan)",
+    "Pangan, obat, kosmetik": "(BPOM) AND (\"ditarik dari peredaran\" OR berbahaya OR ilegal OR keracunan OR kedaluwarsa)",
+    "Jasa dan layanan": "(listrik OR PDAM OR bengkel OR ekspedisi) AND (konsumen OR pelanggan) AND (keluhan OR dirugikan OR \"ganti rugi\")",
+    "Kebijakan": "\"perlindungan konsumen\" OR \"pelindungan konsumen\" OR BPKN OR YLKI OR BPSK",
+    "Transportasi dan wisata": "(maskapai OR tiket OR hotel OR umrah) AND (penumpang OR jemaah OR konsumen) AND (refund OR batal OR penipuan)",
+    "Perumahan": "(perumahan OR apartemen OR developer OR KPR) AND (konsumen OR pembeli) AND (mangkrak OR sertifikat OR dirugikan)",
+    "Telekomunikasi dan data pribadi": "(\"operator seluler\" OR internet OR aplikasi) AND (pelanggan OR konsumen) AND (\"kebocoran data\" OR \"pulsa hilang\" OR gangguan)",
+    "Kecurangan takaran dan mutu": "(oplosan OR \"takaran dikurangi\" OR \"tidak sesuai takaran\" OR \"tanpa SNI\") AND (beras OR BBM OR minyak OR elpiji OR produk)",
+    "Kesehatan": "(\"rumah sakit\" OR klinik OR \"klinik kecantikan\") AND (pasien OR konsumen) AND (dirugikan OR malapraktik OR keluhan)"
   }
 }
