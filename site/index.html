@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asosiasi Pelindungan Konsumen Indonesia (AKI)</title>
+<title>Asosiasi Konsumen Indonesia (AKI)</title>
 <style>
 :root{--ink:#111827;--mute:#4b5563;--line:#e5e7eb;--acc:#2b5c9e;color-scheme:light}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Helvetica,Arial,sans-serif}
@@ -45,6 +45,7 @@ body{zoom:.85}#pie{width:8rem;height:8rem}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem;align-content:start}
 @media(max-width:640px){#list{grid-template-columns:1fr}}
 .lebar{flex-basis:100%}#angka{columns:14rem;column-gap:1.5rem}#angka div{break-inside:avoid}
+.uu{margin:1rem 0}#uu{columns:22rem;column-gap:2rem;padding-left:1.1rem}#uu li{break-inside:avoid;margin-bottom:.35rem}
 </style></head><body><main>
 <header><h1>Asosiasi Pelindungan Konsumen Indonesia (AKI)</h1></header>
 <p>Pemberitaan media Indonesia dari Google News, diperbarui berkala. <span id="upd"></span></p>
@@ -60,6 +61,7 @@ body{zoom:.85}#pie{width:8rem;height:8rem}
 <button id="rs">Reset filter</button><button id="xl">Unduh Excel</button><button id="dl">Unduh CSV</button>
 </div>
 <div class="g" id="periode" role="group" aria-label="Periode"></div>
+<section class="uu"><h2>Peraturan terkait</h2><small id="uuket"></small><ul id="uu"></ul><p><small>Daftar awal per 25 Desember 2026, bukan daftar lengkap. Periksa status dan perubahan terbaru di <a href="https://peraturan.bpk.go.id" target="_blank" rel="noopener">JDIH BPK</a>.</small></p></section>
 <h2 id="n">Memuat data…</h2>
 <div class="g"><section><h2>Jumlah Berita (per bulan)</h2><div id="bulan"></div></section>
 <section><h2>Kategori</h2><div id="pie" role="img" aria-label="Diagram lingkaran sebaran kategori"></div><div id="legenda"></div></section>
@@ -107,7 +109,10 @@ for(const[p,n]of e){const[x,y]=TITIK[p],c=S("g",{});c.append(S("title",{},p+": "
 $("geo").replaceChildren(svg);
 $("angka").replaceChildren(...e.map(([p,n])=>{const d=el("div");d.className="n";d.append(el("span",p),el("b",n));return d}));
 $("tanpa").textContent=per.filter(x=>!x.length).length+" berita tidak menyebut daerah di judulnya.";}
-function render(){const q=$("q").value.toLowerCase(),t=$("t").value,days=+$("p").value;
+const UU=[["UU 8/1999", "Perlindungan Konsumen, diubah dengan UU 1/2026. Perhatikan juga putusan MK.", []], ["UU 7/2014", "Perdagangan, sebagaimana diubah dengan UU 6/2023.", ["E-commerce", "Kecurangan takaran dan mutu", "Kebijakan"]], ["UU 11/2008", "Informasi dan Transaksi Elektronik, terakhir diubah dengan UU 1/2024.", ["E-commerce", "Telekomunikasi dan data pribadi"]], ["PP 80/2019", "Perdagangan Melalui Sistem Elektronik.", ["E-commerce"]], ["Permendag 19/2026", "Penyelenggaraan Usaha PMSE, menggantikan Permendag 31/2023.", ["E-commerce"]], ["UU 27/2022", "Pelindungan Data Pribadi.", ["Telekomunikasi dan data pribadi", "E-commerce", "Jasa keuangan"]], ["UU 36/1999", "Telekomunikasi, dengan perubahannya.", ["Telekomunikasi dan data pribadi"]], ["UU 4/2023", "Pengembangan dan Penguatan Sektor Keuangan.", ["Jasa keuangan"]], ["POJK 22/2023", "Pelindungan Konsumen dan Masyarakat di Sektor Jasa Keuangan.", ["Jasa keuangan"]], ["UU 18/2012", "Pangan, dengan perubahannya.", ["Pangan, obat, kosmetik", "Kecurangan takaran dan mutu"]], ["UU 17/2023", "Kesehatan.", ["Kesehatan", "Pangan, obat, kosmetik"]], ["UU 1/2011", "Perumahan dan Kawasan Permukiman, dengan perubahannya.", ["Perumahan"]], ["UU 1/2009", "Penerbangan, dengan perubahannya.", ["Transportasi dan wisata"]]];
+function peraturan(){const t=$("t").value;$("uuket").textContent=t?"Untuk kategori "+t:"Semua kategori. Pilih kategori untuk menyaring.";
+$("uu").replaceChildren(...UU.filter(([a,b,k])=>!t||!k.length||k.includes(t)).map(([a,b])=>{const li=el("li");li.append(el("b",a),document.createTextNode(" "+b));return li}))}
+function render(){peraturan();const q=$("q").value.toLowerCase(),t=$("t").value,days=+$("p").value;
 const min=days?new Date(Date.now()-(days-1)*864e5).toISOString().slice(0,10):"";
 shown=data.filter(r=>(!$("v").value||r.verifikasi===$("v").value)&&(!$("m").value||r.sumber===$("m").value)&&(!t||r.topik.split("; ").includes(t))&&r.tanggal>=min&&(!$("bl").value||r.tanggal.slice(5,7)===$("bl").value)&&(!$("th").value||r.tanggal.startsWith($("th").value))&&(r.judul+" "+r.sumber).toLowerCase().includes(q));
 const hari=new Date(Date.now()-7*864e5).toISOString().slice(0,10),utama=top(count(shown.flatMap(r=>r.topik.split("; "))),1)[0];
