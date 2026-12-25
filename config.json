@@ -1,15 +1,20 @@
 {
   "start": "2025-01-01",
   "topics": {
-    "E-commerce": "(\"belanja online\" OR e-commerce OR marketplace OR \"toko online\" OR lokapasar) AND (penipuan OR \"barang tidak sesuai\" OR \"barang palsu\" OR refund OR \"pengembalian dana\" OR komplain OR pengaduan)",
-    "Jasa keuangan": "(pinjol OR fintech OR paylater OR pinjaman online OR asuransi OR investasi OR leasing OR perbankan) AND (nasabah OR konsumen OR debitur) AND (penipuan OR dirugikan OR pengaduan OR \"bunga tinggi\" OR \"gagal bayar\" OR \"penagihan ilegal\")",
-    "Pangan, Obat, Kosmetik": "(BPOM OR pangan OR makanan OR minuman OR obat OR kosmetik OR skincare) AND (ilegal OR berbahaya OR palsu OR kedaluwarsa OR keracunan OR \"ditarik dari peredaran\" OR \"tidak memiliki izin edar\")",
-    "Jasa dan Layanan": "(PLN OR PDAM OR ekspedisi OR bengkel OR laundry OR \"jasa pengiriman\" OR \"layanan publik\") AND (pelanggan OR konsumen) AND (keluhan OR komplain OR dirugikan OR \"ganti rugi\" OR \"pelayanan buruk\" OR tagihan)",
-    "Kebijakan": "(BPKN OR YLKI OR BPSK OR \"perlindungan konsumen\" OR \"pelindungan konsumen\") AND (regulasi OR kebijakan OR undang-undang OR pengawasan OR pemerintah OR revisi OR aturan OR perlindungan)",
-    "Transportasi dan Wisata": "(maskapai OR penerbangan OR tiket OR kereta OR bus OR hotel OR pariwisata OR umrah OR travel) AND (penumpang OR wisatawan OR jemaah OR konsumen) AND (refund OR pembatalan OR penipuan OR terlantar OR \"gagal berangkat\" OR kompensasi)",
-    "Perumahan": "(perumahan OR apartemen OR properti OR developer OR pengembang OR KPR OR rumah subsidi) AND (konsumen OR pembeli OR penghuni) AND (mangkrak OR penipuan OR sertifikat OR sengketa OR dirugikan OR \"serah terima\")",
-    "Telekomunikasi dan Data Pribadi": "(operator seluler OR telekomunikasi OR internet OR provider OR aplikasi OR \"data pribadi\") AND (pelanggan OR pengguna OR konsumen) AND (\"kebocoran data\" OR penipuan OR \"pulsa hilang\" OR gangguan OR spam OR \"penyalahgunaan data\")",
-    "Kecurangan Takaran dan Mutu": "(oplosan OR \"takaran dikurangi\" OR \"tidak sesuai takaran\" OR \"berat tidak sesuai\" OR \"tanpa SNI\" OR \"produk palsu\") AND (beras OR BBM OR minyak goreng OR LPG OR elpiji OR pangan OR barang)",
-    "Kesehatan": "(rumah sakit OR klinik OR \"klinik kecantikan\" OR laboratorium OR apotek OR dokter OR layanan kesehatan) AND (pasien OR konsumen) AND (malapraktik OR keluhan OR dirugikan OR penipuan OR \"biaya tidak transparan\" OR \"pelayanan buruk\" OR kompensasi)"
+    "Perlindungan Konsumen Umum": "(\"perlindungan konsumen\" OR \"hak konsumen\" OR BPKN OR BPSK OR YLKI OR \"consumer protection\")",
+    "E-commerce": "(\"belanja online\" OR e-commerce OR marketplace OR \"toko online\") AND (penipuan OR refund OR keluhan OR \"barang palsu\" OR scam)",
+    "Jasa Keuangan": "(pinjol OR paylater OR fintech OR \"pinjaman online\" OR \"investasi bodong\") AND (penipuan OR pengaduan OR bunga OR \"debt collector\")",
+    "Data Pribadi": "(\"data pribadi konsumen\" OR \"data pelanggan\" OR \"privasi pengguna\") AND (kebocoran OR penyalahgunaan OR pencurian OR pelanggaran)",
+    "Iklan dan Praktik Bisnis": "(\"iklan menyesatkan\" OR \"diskon palsu\" OR \"dark patterns\" OR \"ulasan palsu\" OR \"hidden fees\")",
+    "Keamanan Produk": "(\"produk berbahaya\" OR \"produk ilegal\" OR \"produk cacat\" OR recall OR \"produk tidak berizin\")",
+    "Makanan dan Kosmetik": "(\"kosmetik ilegal\" OR \"obat palsu\" OR \"makanan berbahaya\" OR \"produk tanpa BPOM\" OR \"produk mengandung merkuri\")",
+    "Telekomunikasi": "(\"pulsa terpotong\" OR \"tagihan tidak sesuai\" OR \"layanan berlangganan\" OR \"telemarketing\" OR \"SMS spam\")",
+    "Transportasi": "(\"refund tiket\" OR \"pembatalan penerbangan\" OR \"bagasi hilang\" OR \"tarif ojol\" OR \"tiket palsu\")",
+    "Properti": "(\"developer bermasalah\" OR \"rumah mangkrak\" OR \"sertifikat rumah bermasalah\" OR \"pengembalian DP\")",
+    "Energi dan Air": "(\"tagihan listrik\" OR \"token listrik\" OR \"tagihan air\" OR \"takaran BBM\" OR \"berat LPG tidak sesuai\")",
+    "Pengaduan Konsumen": "(\"pengaduan konsumen\" OR \"keluhan konsumen\" OR \"ganti rugi\" OR \"refund ditolak\" OR \"sengketa konsumen\")",
+    "Regulasi": "(\"UU Perlindungan Konsumen\" OR \"RUU Perlindungan Konsumen\" OR \"pengawasan perdagangan\" OR \"sanksi pelaku usaha\")",
+    "Konsumen Rentan": "(\"perlindungan konsumen anak\" OR \"konsumen lansia\" OR \"konsumen disabilitas\" OR \"diskriminasi konsumen\")",
+    "AI dan Konsumen Digital": "(\"algorithmic pricing\" OR \"dynamic pricing\" OR \"diskriminasi algoritmik\" OR \"iklan berbasis AI\" OR \"penipuan deepfake\") AND konsumen"
   }
 }
